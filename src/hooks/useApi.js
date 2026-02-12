@@ -1,10 +1,6 @@
 import axios from 'axios'
 import toast from 'react-hot-toast'
-
-// Mock API base URL - in production, use environment variable
 const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api'
-
-// Create axios instance
 const api = axios.create({
   baseURL,
   timeout: 10000,
@@ -12,11 +8,8 @@ const api = axios.create({
     'Content-Type': 'application/json',
   },
 })
-
-// Request interceptor
 api.interceptors.request.use(
   (config) => {
-    // Add auth token if available
     const token = localStorage.getItem('token')
     if (token) {
       config.headers.Authorization = `Bearer ${token}`
@@ -27,8 +20,6 @@ api.interceptors.request.use(
     return Promise.reject(error)
   }
 )
-
-// Response interceptor
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -37,8 +28,6 @@ api.interceptors.response.use(
     return Promise.reject(error)
   }
 )
-
-// Mock data storage (in-memory)
 const mockData = {
   permissions: [
     { id: 1, name: 'View Users', key: 'users.view', description: 'Can view users list', createdAt: '2024-01-15' },
@@ -58,23 +47,19 @@ const mockData = {
     { id: 3, name: 'Viewer', description: 'Read-only access', permissionsCount: 2, createdAt: '2024-01-07' },
   ],
   rolePermissions: {
-    1: [1, 2, 3, 4, 5], // Admin has all permissions
-    2: [1, 2, 4], // Editor has view users, edit users, view roles
-    3: [1, 4], // Viewer has view users, view roles
+    1: [1, 2, 3, 4, 5],
+    2: [1, 2, 4],
+    3: [1, 4], 
   },
 }
 
-// Helper to simulate API delay
 const delay = (ms = 500) => new Promise((resolve) => setTimeout(resolve, ms))
 
-// Mock API functions
 export const mockApi = {
-  // Permissions
   getPermissions: async (params = {}) => {
     await delay()
     let data = [...mockData.permissions]
     
-    // Search filter
     if (params.search) {
       const search = params.search.toLowerCase()
       data = data.filter(p => 
@@ -84,7 +69,6 @@ export const mockApi = {
       )
     }
     
-    // Pagination
     const page = params.page || 1
     const pageSize = params.pageSize || 10
     const start = (page - 1) * pageSize
@@ -126,7 +110,6 @@ export const mockApi = {
     return { data: { id } }
   },
   
-  // Users
   getUsers: async (params = {}) => {
     await delay()
     let data = [...mockData.users]
@@ -165,7 +148,6 @@ export const mockApi = {
     mockData.users.push(newUser)
     return { data: newUser }
   },
-  
   updateUser: async (id, user) => {
     await delay()
     const index = mockData.users.findIndex(u => u.id === Number(id))
@@ -173,7 +155,6 @@ export const mockApi = {
     mockData.users[index] = { ...mockData.users[index], ...user }
     return { data: mockData.users[index] }
   },
-  
   deleteUser: async (id) => {
     await delay()
     const index = mockData.users.findIndex(u => u.id === Number(id))
@@ -182,7 +163,7 @@ export const mockApi = {
     return { data: { id } }
   },
   
-  // Roles
+  
   getRoles: async (params = {}) => {
     await delay()
     let data = [...mockData.roles]
@@ -228,7 +209,6 @@ export const mockApi = {
     mockData.rolePermissions[newId] = []
     return { data: newRole }
   },
-  
   updateRole: async (id, role) => {
     await delay()
     const index = mockData.roles.findIndex(r => r.id === Number(id))
@@ -236,7 +216,6 @@ export const mockApi = {
     mockData.roles[index] = { ...mockData.roles[index], ...role }
     return { data: mockData.roles[index] }
   },
-  
   getRolePermissions: async (id) => {
     await delay()
     const permissionIds = mockData.rolePermissions[Number(id)] || []
@@ -263,10 +242,8 @@ export const mockApi = {
     return { data: { id } }
   },
 
-  // Axios-compatible methods
   post: async (url, data = {}) => {
     await delay()
-    // Handle different endpoints
     if (url === 'user/getAll') {
       const result = await mockApi.getUsers()
       return { data: { data: result.data } }
@@ -316,13 +293,10 @@ export const mockApi = {
       await mockApi.deletePermission(id)
       return { data: { id } }
     }
-    // Default response
     return { data: data }
   },
-
   get: async (url, config = {}) => {
     await delay()
-    // Handle different endpoints
     if (url === 'user/getAll') {
       const result = await mockApi.getUsers()
       return { data: { data: result.data } }
@@ -345,13 +319,11 @@ export const mockApi = {
       const result = await mockApi.getRolePermissions(id)
       return { data: result.data }
     }
-    // Default response
     return { data: null }
   },
 
   put: async (url, data = {}) => {
     await delay()
-    // Handle different endpoints
     if (url.startsWith('user/update/')) {
       const id = url.split('/').pop()
       const result = await mockApi.updateUser(id, data)
@@ -367,13 +339,11 @@ export const mockApi = {
       const result = await mockApi.updatePermission(id, data)
       return { data: result.data }
     }
-    // Default response
     return { data: data }
   },
 
   delete: async (url, config = {}) => {
     await delay()
-    // Handle different endpoints
     if (url.startsWith('user/delete/')) {
       const id = url.split('/').pop()
       await mockApi.deleteUser(id)
@@ -389,20 +359,15 @@ export const mockApi = {
       await mockApi.deletePermission(id)
       return { data: { id } }
     }
-    // Default response
     return { data: null }
   },
 }
-
-// Use mock API if baseURL is localhost or not set
 const useMock = !import.meta.env.VITE_API_URL || baseURL.includes('localhost')
-
 export const useApi = () => {
   if (useMock) {
     return mockApi
   }
   return api
 }
-
 export default api
 

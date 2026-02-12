@@ -4,12 +4,10 @@ const TimezoneContext = createContext(null);
 
 export const TimezoneProvider = ({ children }) => {
   const [timezone, setTimezone] = useState(() => {
-    // Get timezone from localStorage or default to system timezone
     return localStorage.getItem('timezone') || Intl.DateTimeFormat().resolvedOptions().timeZone;
   });
 
   useEffect(() => {
-    // Save timezone to localStorage when it changes
     localStorage.setItem('timezone', timezone);
   }, [timezone]);
 

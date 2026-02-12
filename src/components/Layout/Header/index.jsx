@@ -8,7 +8,6 @@ export default function Header({ toggleSidebar, currentPage, searchQuery, onSear
   const location = useLocation();
   const currentPath = location.pathname;
   
-  // Find the current menu item from sidebar menu
   const currentMenuItem = menu.find(item => {
     if (item.to === '/') {
       return currentPath === '/';
@@ -20,8 +19,6 @@ export default function Header({ toggleSidebar, currentPage, searchQuery, onSear
   const pageTitle = currentMenuItem.title;
 
   return (
-    // HEADER BORDER: Line 24 - This border should align with SIDEBAR border at line 266 in Sidebar/index.jsx
-    // BORDER ALIGNMENT: Adjust py-4 (line 25) to match sidebar's py-4 (line 267 in Sidebar/index.jsx)
     <div className="sticky top-0 z-10 bg-white border-b border-gray-200">
       <div className="flex w-full items-center justify-between py-4 px-6">
         <div className="flex items-center gap-4 flex-1">

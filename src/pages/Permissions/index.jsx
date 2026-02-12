@@ -254,7 +254,7 @@ export default function Permissions() {
           actions: renderActions(permission._id),
           name: getPermissionName(permission),
           key: permission.permissionKey || "-",
-          sequence: permission.permissionSequence || "-",
+          category: "General",
           sub_permissions: formatSubPermissions(permission.subPermissions),
         };
       })
@@ -305,11 +305,11 @@ export default function Permissions() {
           }
           heads={[
             "Sr#",
-            "Actions",
-            "Permission Name",
-            "Key",
-            "Sequence",
-            "Sub Permissions",
+              "Actions",
+              "Permission Name",
+              "Key",
+              "Category",
+              "Sub Permissions",
           ]}
           items={prepareTableItems()}
         />

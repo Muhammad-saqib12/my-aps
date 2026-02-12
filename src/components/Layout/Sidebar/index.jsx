@@ -1,12 +1,6 @@
 import React, { useEffect, useState, useRef, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import {
-  Search,
-  LogOut,
-  ChevronRight,
-  ChevronDown,
-  User,
-} from "lucide-react";
+import { Search, LogOut, ChevronRight, ChevronDown, User } from "lucide-react";
 import { menu } from "../Header/Menu.jsx";
 export default function Sidebar({ sidebar, toggleSidebar }) {
   const location = useLocation();
@@ -22,13 +16,11 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
   const menuItemRefs = useRef({});
   const searchInputRef = useRef(null);
   const [load, setLoad] = useState(false);
-
   const [checkedUser, setCheckedUser] = useState(null);
   const companyLogo = null;
   const miniCompanyLogo = null;
   const companyName = "Admin Panel";
   const favicon = null;
-
   useEffect(() => {
     if (favicon) {
       const link =
@@ -40,7 +32,6 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
       document.getElementsByTagName("head")[0].appendChild(link);
     }
   }, [favicon]);
-
   const decodeToken = (token) => {
     try {
       return JSON.parse(atob(token.split(".")[1]));
@@ -48,7 +39,6 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
       return null;
     }
   };
-
   useEffect(() => {
     const token = localStorage.getItem("auth_token");
 
@@ -88,7 +78,7 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
   useEffect(() => {
     try {
       const storedMerchants = JSON.parse(
-        localStorage.getItem("merchants") || "[]"
+        localStorage.getItem("merchants") || "[]",
       );
       if (Array.isArray(storedMerchants) && storedMerchants.length > 0) {
         setSwitchMerchants(storedMerchants);
@@ -121,7 +111,7 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
     menu.forEach((item) => {
       if (item.submenu) {
         const hasActiveSubmenu = item.submenu.some(
-          (subItem) => subItem.to === currentPath
+          (subItem) => subItem.to === currentPath,
         );
         if (hasActiveSubmenu) {
           setExpandedSubmenus((prev) => ({ ...prev, [item.to]: true }));
@@ -141,7 +131,6 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
       console.error("Error parsing user data:", error);
     }
   }, []);
-
   useEffect(() => {
     if (sidebar) {
       setHoveredItem(null);
@@ -158,7 +147,7 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
         const matchesSubmenu =
           item.submenu &&
           item.submenu.some((subItem) =>
-            subItem.title.toLowerCase().includes(lowerQuery)
+            subItem.title.toLowerCase().includes(lowerQuery),
           );
 
         if (matchesTitle || matchesSubmenu) {
@@ -166,7 +155,7 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
             return {
               ...item,
               submenu: item.submenu.filter((subItem) =>
-                subItem.title.toLowerCase().includes(lowerQuery)
+                subItem.title.toLowerCase().includes(lowerQuery),
               ),
             };
           }
@@ -179,7 +168,7 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
 
   const filteredMenu = useMemo(
     () => filterMenuItems(menu, searchQuery),
-    [searchQuery]
+    [searchQuery],
   );
 
   useEffect(() => {
@@ -188,7 +177,7 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
       menu.forEach((item) => {
         if (item.submenu) {
           const hasMatchingSubmenu = item.submenu.some((subItem) =>
-            subItem.title.toLowerCase().includes(lowerQuery)
+            subItem.title.toLowerCase().includes(lowerQuery),
           );
           if (hasMatchingSubmenu) {
             setExpandedSubmenus((prev) => ({ ...prev, [item.to]: true }));
@@ -245,7 +234,7 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
         sidebar
           ? "w-60 sidebar-scrollbar-hide"
           : "w-16 sidebar-collapsed-scrollbar"
-      } border-r border-gray-200`}
+      } border-r border-gray-200 shadow-sm rounded-tr-lg rounded-br-lg`}
       style={{
         isolation: "isolate",
       }}
@@ -257,12 +246,7 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
         </div>
       )}
       <div className="flex-shrink-0">
-        <div className="px-3 pt-4 border-b border-gray-200">
-          {sidebar && (
-            <div className="text-xs font-medium text-gray-500 uppercase tracking-wider pb-2">
-              Navigation Dashboard
-            </div>
-          )}
+        <div className="px-6 py-4 border-b border-gray-100">
           <div className="py-4">
             <div
               className={`flex items-center ${
@@ -274,6 +258,11 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
                   <span className="text-gray-900 dark:text-white font-semibold text-lg tracking-tight">
                     Agent System
                   </span>
+                  {sidebar && (
+                    <div className="mt-2 text-sm text-gray-600">
+                      Amazing tools & insights
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="w-8 h-8 rounded-lg overflow-hidden shadow-sm bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
@@ -284,30 +273,33 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
           </div>
         </div>
       </div>
-      <div className="px-3 pt-0 flex-1 overflow-y-auto min-h-0">
+      <div className="px-6 pt-0 flex-1 overflow-y-auto min-h-0">
         {sidebar ? (
-          <div className="mb-3">
-            <div className="flex items-center gap-2 rounded-lg bg-gray-100 px-2.5 py-2 text-gray-500">
-              <Search className="w-4 h-4 flex-shrink-0" />
-              <input
-                ref={searchInputRef}
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyDown={handleSearchKeyDown}
-                className="bg-transparent text-sm placeholder-gray-500 focus:outline-none flex-1 text-gray-800"
-                placeholder="Search menu..."
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-                  title="Clear search"
-                >
-                  ×
-                </button>
-              )}
+          <div className="pt-0 mb-3 -mx-6">
+            <div className="w-full border-t-2 border-gray-200" />
+            <div className="px-6 pt-3">
+              <div className="flex items-center gap-2 rounded-lg bg-gray-100 px-2.5 py-2 text-gray-500">
+                <Search className="w-4 h-4 flex-shrink-0" />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={handleSearchKeyDown}
+                  className="bg-transparent text-sm placeholder-gray-500 focus:outline-none flex-1 text-gray-800"
+                  placeholder="Search menu..."
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                    title="Clear search"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         ) : (
@@ -327,15 +319,15 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
           <button
             type="button"
             onClick={() => navigate("/users")}
-            className="w-full flex items-center gap-2 rounded-lg bg-gray-100 text-gray-800 px-2.5 py-2 hover:bg-gray-200 transition-colors cursor-pointer"
+            className="w-full flex items-center gap-2 rounded-lg bg-gray-100 text-gray-800 px-2.5 py-2 hover:bg-gray-200 transition-colors cursor-pointer mb-3"
           >
             <User className="w-5 h-5 text-gray-700 flex-shrink-0" />
             <span className="truncate text-xs">
               {user?.personalInfo?.firstName && user?.personalInfo?.lastName
                 ? `${user.personalInfo.firstName} ${user.personalInfo.lastName}`
                 : user?.personalInfo?.firstName
-                ? user.personalInfo.firstName
-                : user?.email || "User"}
+                  ? user.personalInfo.firstName
+                  : user?.email || "User"}
             </span>
           </button>
         ) : (
@@ -429,14 +421,11 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
                         }}
                         className={`relative flex items-center gap-3 p-2.5 rounded-lg transition-colors w-full cursor-pointer ${
                           isActive
-                            ? "bg-gray-900 text-white"
-                            : "text-gray-700 hover:bg-gray-100"
+                            ? "bg-gray-100 text-gray-800 hover:bg-gray-200"
+                            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                         } ${!sidebar && "justify-center"}`}
                         title={!sidebar ? item.title : undefined}
                       >
-                        {isActive && (
-                          <span className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-1 rounded-r bg-accent/80" />
-                        )}
                         {item.Icon && (
                           <item.Icon
                             className={`w-5 h-5 flex-shrink-0 ${
@@ -449,22 +438,22 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
                         {sidebar && (
                           <>
                             <span
-                            className={`text-sm font-medium truncate flex-1 text-left ${
-                              isActive ? "text-white" : "text-gray-700"
-                            }`}
+                              className={`text-sm font-medium truncate flex-1 text-left ${
+                                isActive ? "text-gray-800" : "text-gray-700"
+                              }`}
                             >
                               {item.title}
                             </span>
                             {isSubmenuExpanded ? (
                               <ChevronDown
                                 className={`w-4 h-4 flex-shrink-0 ${
-                                  isActive ? "text-white" : "text-gray-700"
+                                  isActive ? "text-gray-700" : "text-gray-700"
                                 }`}
                               />
                             ) : (
                               <ChevronRight
                                 className={`w-4 h-4 flex-shrink-0 ${
-                                  isActive ? "text-white" : "text-gray-700"
+                                  isActive ? "text-gray-700" : "text-gray-700"
                                 }`}
                               />
                             )}
@@ -494,10 +483,10 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
                               loginRole !== "superadmin" &&
                               checkedUser?.roleId?.level !== 10 &&
                               checkedUser?.roleId?.type !== "admin"
-                              ) {
-                                return null;
-                              }
-                              if (
+                            ) {
+                              return null;
+                            }
+                            if (
                               subItem.to === "/billing-configs" &&
                               !["agency", "superadmin"].includes(loginRole)
                             ) {
@@ -528,18 +517,15 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
                                 to={subItem.to}
                                 className={`relative flex items-center gap-3 p-2 rounded-lg transition-colors ${
                                   isSubActive
-                                    ? "bg-gray-800 text-white"
-                                    : "text-gray-700 hover:bg-gray-100"
+                                    ? "bg-gray-100 text-gray-800 hover:bg-gray-200"
+                                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                                 }`}
                               >
-                                {isSubActive && (
-                                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-4 w-0.5 rounded-r bg-gray-900" />
-                                )}
                                 {subItem.Icon && (
                                   <subItem.Icon
                                     className={`w-4 h-4 flex-shrink-0 ${
                                       isSubActive
-                                        ? "text-white"
+                                        ? "text-gray-700"
                                         : "text-gray-700"
                                     }`}
                                   />
@@ -547,7 +533,7 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
                                 <span
                                   className={`text-xs font-medium truncate ${
                                     isSubActive
-                                      ? "text-white"
+                                      ? "text-gray-800"
                                       : "text-gray-700"
                                   }`}
                                 >
@@ -673,26 +659,21 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
                         to={item.to}
                         className={`relative flex items-center gap-3 p-2.5 rounded-lg transition-colors ${
                           isActive
-                            ? "bg-gray-900 text-white"
-                            : "text-gray-700 hover:bg-gray-100"
+                            ? "bg-gray-100 text-gray-800 hover:bg-gray-200"
+                            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                         } ${!sidebar && "justify-center"}`}
                       >
-                        {isActive && (
-                          <span className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-1 rounded-r bg-gray-900" />
-                        )}
                         {item.Icon && (
                           <item.Icon
                             className={`w-5 h-5 flex-shrink-0 ${
-                              isActive
-                                ? "text-white"
-                                : "text-gray-700"
+                              isActive ? "text-gray-700" : "text-gray-700"
                             }`}
                           />
                         )}
                         {sidebar && (
                           <span
                             className={`text-sm font-medium truncate ${
-                              isActive ? "text-white" : "text-gray-700"
+                              isActive ? "text-gray-800" : "text-gray-700"
                             }`}
                           >
                             {item.title}
@@ -731,9 +712,7 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
       <div className="p-4 mt-auto border-t border-gray-200 mb-8 ">
         {sidebar && (
           <div className="flex items-center justify-between">
-            <span className="text-xs text-gray-600">
-              Theme
-            </span>
+            <span className="text-xs text-gray-600">Theme</span>
             <div className="text-xs text-gray-500">Light Mode</div>
           </div>
         )}
@@ -748,9 +727,7 @@ export default function Sidebar({ sidebar, toggleSidebar }) {
             <LogOut className="w-4 h-5 flex-shrink-0 text-red-700" />
           </span>
           {sidebar && (
-            <span className="text-sm font-bold text-red-700">
-              Logout
-            </span>
+            <span className="text-sm font-bold text-red-700">Logout</span>
           )}
         </button>
       </div>

@@ -637,22 +637,17 @@ const DataTable = ({
               </div>
 
               <div>
-                <nav
-                  className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px"
-                  aria-label="Pagination"
-                >
+                <nav className="relative z-0 inline-flex rounded-md gap-1" aria-label="Pagination">
                   <button
-                    onClick={() =>
-                      handlePageChange(Math.max(activePage - 1, 1))
-                    }
+                    onClick={() => handlePageChange(Math.max(activePage - 1, 1))}
                     disabled={activePage === 1}
-                    className={`relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium ${
+                    className={`relative inline-flex items-center px-2 py-1 rounded-l-md text-sm font-medium ${
                       activePage === 1
-                        ? "text-gray-400 dark:text-gray-600 cursor-not-allowed"
-                        : "text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer"
+                        ? "text-gray-400 cursor-not-allowed"
+                        : "text-gray-600 hover:bg-transparent cursor-pointer"
                     }`}
                   >
-                    <ChevronLeft className="h-5 w-5" />
+                    <ChevronLeft className="h-4 w-4" />
                   </button>
 
                   {[...Array(totalPages)].map((_, index) => {
@@ -662,13 +657,9 @@ const DataTable = ({
                       <button
                         key={index}
                         onClick={() => handlePageChange(index + 1)}
-                        className={`relative inline-flex items-center px-3 py-2 border 
-        border-gray-300 dark:border-neutral-800 text-sm font-medium cursor-pointer
-        ${
-          isActive
-            ? "text-gray-900 dark:text-gray-300 border-gray-400"
-            : "text-gray-700 hover:bg-gray-50 dark:text-gray-500 dark:hover:bg-neutral-900"
-        }`}
+                        className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer rounded-md transition-colors ${
+                          isActive ? "bg-white text-gray-900" : "bg-gray-50 text-gray-700 hover:bg-gray-100"
+                        }`}
                       >
                         {index + 1}
                       </button>
@@ -678,13 +669,13 @@ const DataTable = ({
                   <button
                     onClick={handleNextClick}
                     disabled={isLastPage}
-                    className={`relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium ${
+                    className={`relative inline-flex items-center px-2 py-1 rounded-r-md text-sm font-medium ${
                       isLastPage
-                        ? "text-gray-400 dark:text-gray-600 cursor-not-allowed"
-                        : "text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer"
+                        ? "text-gray-400 cursor-not-allowed"
+                        : "text-gray-600 hover:bg-transparent cursor-pointer"
                     }`}
                   >
-                    <ChevronRight className="h-5 w-5" />
+                    <ChevronRight className="h-4 w-4" />
                   </button>
                 </nav>
               </div>

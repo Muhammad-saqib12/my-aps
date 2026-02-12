@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
 import DataTable from "../../components/ui/DataTable";
-import { Edit, Plus, Trash, UserCog, X, Group } from "lucide-react";
+import { Edit, Plus, Trash, X, Group } from "lucide-react";
 
 const staticRoles = [
   {
@@ -45,21 +45,6 @@ const staticRoles = [
   },
 ];
 
-const formatPermissions = (permissions) => {
-  if (!Array.isArray(permissions) || permissions.length === 0) {
-    return "-";
-  }
-
-  if (permissions.length <= 2) {
-    return permissions.join(", ");
-  }
-
-  return (
-    <div className="max-w-[250px] truncate" title={permissions.join(", ")}>
-      {permissions.slice(0, 2).join(", ")} +{permissions.length - 2} more
-    </div>
-  );
-};
 
 const Roles = () => {
   const [roles, setRoles] = useState(staticRoles);
@@ -180,7 +165,7 @@ const Roles = () => {
         {!role.isDeletable ? (
           <button
             disabled
-            className="p-1.5 text-gray-400 bg-gray-100 rounded-md cursor-not-allowed"
+            className="p-1.5 text-gray-400 bg-gray-100 rounded-md cursor-allowed"
             title="System Role (Cannot Edit)"
           >
             <Edit className="w-4 h-4" />
@@ -212,18 +197,10 @@ const Roles = () => {
             <Trash className="w-4 h-4" />
           </button>
         )}
-        <button
-          onClick={() => console.log("Manage permissions for role:", role)}
-          className="flex items-center gap-1 ml-1 text-sm cursor-pointer text-primary-600 hover:underline"
-          title="Manage Permissions"
-        >
-          <UserCog className="w-5 h-5" />
-          Permissions
-        </button>
+        {/* Permissions management removed per request */}
       </div>
     );
   };
-
   const prepareTableItems = () => {
     if (!Array.isArray(roles)) return [];
 
@@ -231,14 +208,13 @@ const Roles = () => {
       .filter((role) => role && typeof role === "object")
       .map((role, index) => {
         if (!role._id) return null;
-
         return {
           serial: index + 1,
           actions: renderActions(role._id),
           name: role.name || "Unnamed Role",
           type: role.type || "-",
           level: role.level || "-",
-          permissions: formatPermissions(role.permissions),
+          // permissions column removed
           isDeletable:
             typeof role.isDeletable === "boolean" ? (
               <span
@@ -257,7 +233,6 @@ const Roles = () => {
       })
       .filter(Boolean);
   };
-
   const addRoleButton = (
     <button
       onClick={handleAddClick}
@@ -267,7 +242,6 @@ const Roles = () => {
       <span>Add Role</span>
     </button>
   );
-
   return (
     <div className="flex-1 flex flex-col">
       <div className="p-3 md:p-6">
@@ -290,14 +264,12 @@ const Roles = () => {
             "Role Name",
             "Type",
             "Level",
-            "Permissions",
             "Deletable",
           ]}
           items={prepareTableItems()}
         />
       </div>
 
-      {/* Delete Confirmation Modal */}
       {showDeleteConfirm && selectedRole && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
@@ -329,7 +301,6 @@ const Roles = () => {
         </div>
       )}
 
-      {/* Edit Modal */}
       {showEditModal && selectedRole && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">

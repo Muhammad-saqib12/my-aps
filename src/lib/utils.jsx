@@ -1,6 +1,5 @@
 import React from 'react'
 
-// Utility functions
 
 export const cn = (...classes) => {
   return classes.filter(Boolean).join(' ')
@@ -32,21 +31,16 @@ export const highlightText = (text, search) => {
     )
   )
 }
-
-export const exportToCSV = (heads, items, filename = 'export.csv') => {
-  // Convert items to CSV rows
+ export const exportToCSV = (heads, items, filename = 'export.csv') => {
   const rows = items.map(item => {
     return heads.map((head, index) => {
-      // Skip the last column if it's Actions
       if (index === heads.length - 1 && head === 'Actions') {
         return ''
       }
       const value = Object.values(item)[index]
-      // Handle React elements by extracting text or using a placeholder
       if (typeof value === 'object' && value !== null) {
         return ''
       }
-      // Escape commas and quotes
       const stringValue = String(value || '')
       if (stringValue.includes(',') || stringValue.includes('"')) {
         return `"${stringValue.replace(/"/g, '""')}"`
@@ -55,13 +49,11 @@ export const exportToCSV = (heads, items, filename = 'export.csv') => {
     })
   })
   
-  // Create CSV content
   const csvContent = [
     heads.filter(h => h !== 'Actions').join(','),
     ...rows.map(row => row.filter((_, i) => heads[i] !== 'Actions').join(','))
   ].join('\n')
   
-  // Create blob and download
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
   const link = document.createElement('a')
   const url = URL.createObjectURL(blob)
